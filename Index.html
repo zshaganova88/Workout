@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4 Недели на рельеф</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0A0A0F; font-family: 'Outfit', sans-serif; color: #fff; min-height: 100vh; }
+  button { outline: none; font-family: 'Outfit', sans-serif; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 4px; }
+
+@keyframes shimmer {
+0% { background-position: 0% center; }
+100% { background-position: 200% center; }
+}
+
+#app { max-width: 480px; margin: 0 auto; padding-bottom: 60px; }
+
+.header {
+background: #0e0e1a;
+padding: 28px 20px 18px;
+border-bottom: 1px solid #1a1a2e;
+}
+.header-label {
+font-size: 10px; color: #555; letter-spacing: 3px;
+font-weight: 700; margin-bottom: 4px;
+}
+.header-title {
+font-size: 26px; font-weight: 900; letter-spacing: -0.5px;
+background: linear-gradient(135deg, #FF6B35, #A855F7, #0EA5E9);
+background-size: 200%;
+-webkit-background-clip: text; -webkit-text-fill-color: transparent;
+animation: shimmer 5s linear infinite;
+}
+.header-sub { color: #444; font-size: 12px; margin-top: 2px; }
+.intro-box {
+margin-top: 14px; padding: 12px 14px; background: #13131f;
+border-radius: 12px; border: 1px solid #1e1e2e;
+color: #999; font-size: 13px; line-height: 1.7;
+}
+.markers-btn {
+margin-top: 10px; width: 100%; padding: 10px 14px;
+background: transparent; border: 1px dashed #252535;
+border-radius: 10px; color: #555; font-size: 13px; cursor: pointer;
+text-align: left; display: flex; justify-content: space-between; align-items: center;
+}
+.markers-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.marker-item {
+padding: 10px 14px; background: #13131f;
+border: 1px solid #1e1e2e; border-radius: 10px;
+color: #bbb; font-size: 13px; line-height: 1.6;
+}
+
+.day-tabs {
+display: flex; border-bottom: 1px solid #1a1a2e;
+position: sticky; top: 0; background: #0A0A0F; z-index: 10;
+}
+.day-tab {
+flex: 1; padding: 12px 4px; border: none; border-bottom: 2px solid transparent;
+background: transparent; color: #444;
+font-weight: 700; font-size: 11px; cursor: pointer;
+transition: all 0.2s;
+display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.day-tab.active { border-bottom-color: var(–color); color: var(–color); }
+.day-tab-icon { font-size: 20px; }
+
+.content { padding: 18px 16px 0; }
+.day-header { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.day-icon { font-size: 30px; }
+.day-title { font-weight: 900; font-size: 20px; }
+.day-hint { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
+
+.week-badges { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.week-badge {
+padding: 6px 16px; border-radius: 999px;
+border: 2px solid #2a2a3a;
+background: transparent; color: #555;
+font-weight: 700; font-size: 13px; cursor: pointer; transition: all 0.2s;
+}
+.week-badge.active { background: var(–color-bg); border-color: var(–color); color: var(–color); }
+
+.focus-box {
+border-radius: 12px; padding: 10px 16px; margin-bottom: 16px;
+font-size: 14px; font-weight: 600;
+}
+
+.sub-tabs { display: flex; gap: 6px; margin-bottom: 16px; }
+.sub-tab {
+flex: 1; padding: 8px 4px; border: none; border-radius: 10px;
+background: #1a1a2e; color: #555;
+font-weight: 700; font-size: 11px; cursor: pointer; transition: all 0.2s;
+}
+.sub-tab.active { color: #fff; }
+
+.exercise-card {
+background: #13131f; border-radius: 14px;
+padding: 14px 18px; cursor: pointer;
+transition: border-color 0.2s;
+margin-bottom: 10px; border: 1px solid #2a2a3a;
+}
+.exercise-card.open { border-color: var(–color-border); }
+.exercise-header { display: flex; justify-content: space-between; align-items: center; }
+.exercise-left { display: flex; align-items: center; gap: 10px; }
+.exercise-num {
+width: 26px; height: 26px; border-radius: 8px;
+font-weight: 800; font-size: 12px;
+display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.exercise-name { color: #fff; font-weight: 600; font-size: 15px; }
+.exercise-arrow { color: #444; font-size: 12px; }
+.exercise-stats { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.stat-pill {
+background: #1e1e2e; border-radius: 8px; padding: 4px 10px;
+font-size: 12px; color: #777;
+}
+.exercise-tip {
+margin-top: 12px; padding: 10px 14px;
+border-radius: 10px; color: #ccc; font-size: 13px; line-height: 1.7;
+display: none;
+}
+.exercise-card.open .exercise-tip { display: block; }
+
+.list-item {
+background: #13131f; border: 1px solid #2a2a3a; border-radius: 12px;
+padding: 12px 16px; color: #ccc; font-size: 14px;
+line-height: 1.5; margin-bottom: 8px;
+}
+</style>
+
+</head>
+<body>
+<div id="app">
+
+  <div class="header">
+    <div class="header-label">ПЕРСОНАЛЬНАЯ ПРОГРАММА</div>
+    <div class="header-title">4 НЕДЕЛИ НА РЕЛЬЕФ</div>
+    <div class="header-sub">3 дня · 50 минут · вес 51 кг</div>
+    <div class="intro-box">
+      4 недели — это твой старт. Тело начинает меняться уже через 2 недели при стабильных тренировках и дефиците калорий. Доверяй процессу! 💥
+    </div>
+    <button class="markers-btn" onclick="toggleMarkers()">
+      <span>📊 Как понять что программа работает</span>
+      <span id="markers-arrow">▼</span>
+    </button>
+    <div class="markers-list" id="markers-list" style="display:none">
+      <div class="marker-item">✅ Одежда сидит иначе — талия и бёдра становятся чуть уже к концу 2-й недели</div>
+      <div class="marker-item">✅ Те же упражнения даются легче — это значит растёт сила и выносливость</div>
+      <div class="marker-item">✅ Мышцы на ощупь плотнее, особенно пресс и ягодицы</div>
+      <div class="marker-item">✅ Больше энергии в течение дня и улучшение качества сна</div>
+    </div>
+  </div>
+
+  <div class="day-tabs">
+    <button class="day-tab active" style="--color:#FF6B35" onclick="switchDay(0)">
+      <span class="day-tab-icon">🔥</span><span>пресса</span>
+    </button>
+    <button class="day-tab" style="--color:#A855F7" onclick="switchDay(1)">
+      <span class="day-tab-icon">⚡</span><span>ягодиц и ног</span>
+    </button>
+    <button class="day-tab" style="--color:#0EA5E9" onclick="switchDay(2)">
+      <span class="day-tab-icon">💪</span><span>рук и спины</span>
+    </button>
+  </div>
+
+  <div class="content" id="content"></div>
+
+</div>
+
+<script>
+const PLAN = {
+  days: [
+    {
+      name: "День пресса", icon: "🔥", color: "#FF6B35",
+      warmup: [
+        "Скручивания таза лёжа — 30 сек",
+        "Кошка-корова на четвереньках — 30 сек",
+        "Вакуум живота — 3 × 10 сек",
+        "Боковые наклоны стоя — 30 сек"
+      ],
+      cooldown: [
+        "Поза кобры (растяжка пресса) — 30 сек",
+        "Скрутка лёжа — по 30 сек на сторону",
+        "Поза ребёнка — 45 сек",
+        "Диафрагмальное дыхание — 1 мин"
+      ],
+      weeks: [
+        { week:1, focus:"Освоение техники, активация глубоких мышц кора", exercises:[
+          {name:"Планка на локтях", sets:3, reps:"20 сек", rest:"45 сек", tip:"Тело — прямая линия от головы до пят, не проваливай поясницу и не поднимай таз"},
+          {name:"Скручивания на полу", sets:3, reps:"12", rest:"45 сек", tip:"Отрывай только лопатки, поясница прижата к полу, руки у висков"},
+          {name:"Обратные скручивания", sets:3, reps:"10", rest:"45 сек", tip:"Медленно опускай ноги — не бросай их, это и есть работа"},
+          {name:"Велосипед", sets:3, reps:"12 на сторону", rest:"45 сек", tip:"Локоть тянется к колену, а не голова — разница огромная"},
+          {name:"Мёртвый жук", sets:3, reps:"8 на сторону", rest:"45 сек", tip:"Поясница не отрывается от пола ни на миллиметр — это главное"}
+        ]},
+        { week:2, focus:"Увеличение времени под нагрузкой", exercises:[
+          {name:"Планка на локтях", sets:3, reps:"30 сек", rest:"40 сек", tip:"Дыши! Задержка дыхания — ошибка. Равномерный вдох и выдох"},
+          {name:"Скручивания на полу", sets:3, reps:"15", rest:"40 сек", tip:"Пауза 1 секунду в верхней точке — усиливает нагрузку"},
+          {name:"Обратные скручивания", sets:3, reps:"12", rest:"40 сек", tip:"В нижней точке не кладём ноги полностью — держим напряжение"},
+          {name:"Велосипед", sets:3, reps:"15 на сторону", rest:"40 сек", tip:"Медленный темп — 2 сек на каждую сторону"},
+          {name:"Боковая планка", sets:3, reps:"20 сек на сторону", rest:"40 сек", tip:"Бёдра не провисают, тело — одна прямая линия"}
+        ]},
+        { week:3, focus:"Добавляем динамику и интенсивность", exercises:[
+          {name:"Планка с касанием плеча", sets:3, reps:"10 на сторону", rest:"35 сек", tip:"Ноги чуть шире — уменьшит раскачку корпуса"},
+          {name:"Скручивания с подъёмом ног", sets:3, reps:"12", rest:"35 сек", tip:"Руки и ноги тянутся навстречу друг другу одновременно"},
+          {name:"V-образный подъём", sets:3, reps:"10", rest:"35 сек", tip:"Если сложно — сгибай ноги в коленях"},
+          {name:"Русский твист", sets:3, reps:"15 на сторону", rest:"35 сек", tip:"Ноги подняты — усложнение. Можно держать бутылку с водой"},
+          {name:"Альпинист", sets:3, reps:"20 сек", rest:"35 сек", tip:"Бёдра не гуляют вверх-вниз, корпус стабилен"}
+        ]},
+        { week:4, focus:"Максимальная интенсивность — финальный рывок", exercises:[
+          {name:"Планка на локтях", sets:4, reps:"45 сек", rest:"30 сек", tip:"4 подхода — последний будет тяжёлым. Это хорошо"},
+          {name:"Скручивания + обратные скручивания суперсет", sets:3, reps:"12+10", rest:"40 сек", tip:"Суперсет: без отдыха между двумя упражнениями"},
+          {name:"V-образный подъём", sets:3, reps:"12", rest:"35 сек", tip:"Ноги прямые — максимальная версия"},
+          {name:"Русский твист с весом", sets:3, reps:"20 на сторону", rest:"35 сек", tip:"Бутылка 1-1.5л или гантель 2кг"},
+          {name:"Боковая планка с подъёмом бедра", sets:3, reps:"10 на сторону", rest:"35 сек", tip:"Опустить бедро почти до пола и поднять — одно повторение"}
+        ]}
+      ]
+    },
+    {
+      name: "День ягодиц и ног", icon: "⚡", color: "#A855F7",
+      warmup: [
+        "Ходьба на месте с высоким подъёмом колен — 1 мин",
+        "Круговые движения бёдрами — 30 сек",
+        "Приседания без нагрузки — 15 раз",
+        "Выпады на месте — 8 на каждую ногу",
+        "Ягодичный мостик без веса — 15 раз"
+      ],
+      cooldown: [
+        "Растяжка сгибателей бедра (выпад стоя) — 30 сек на ногу",
+        "Поза голубя — 45 сек на сторону",
+        "Растяжка квадрицепса стоя — 30 сек на ногу",
+        "Притягивание колена к груди лёжа — 30 сек на ногу"
+      ],
+      weeks: [
+        { week:1, focus:"Техника приседа и мостика, чувствование ягодиц", exercises:[
+          {name:"Приседания с весом тела", sets:3, reps:"15", rest:"60 сек", tip:"Колени над носками, спина прямая, бёдра параллельно полу в нижней точке"},
+          {name:"Ягодичный мостик", sets:3, reps:"15", rest:"45 сек", tip:"В верхней точке сжимай ягодицы на 1 сек — именно это создаёт форму"},
+          {name:"Выпады на месте", sets:3, reps:"10 на ногу", rest:"60 сек", tip:"Переднее колено не выходит за носок, заднее колено почти касается пола"},
+          {name:"Сумо-приседания", sets:3, reps:"12", rest:"60 сек", tip:"Стопы шире плеч и развёрнуты наружу — нагружает внутреннюю поверхность бедра"},
+          {name:"Подъём на носки (икры)", sets:3, reps:"20", rest:"45 сек", tip:"Полная амплитуда: максимально вниз и максимально вверх"}
+        ]},
+        { week:2, focus:"Добавляем нагрузку и унилатеральные упражнения", exercises:[
+          {name:"Приседания с гантелями", sets:3, reps:"12", rest:"60 сек", tip:"Гантели у плеч или в опущенных руках — выбери удобнее"},
+          {name:"Ягодичный мостик с весом", sets:3, reps:"15", rest:"45 сек", tip:"Гантель или блин на бёдрах — добавляет сопротивление"},
+          {name:"Болгарский выпад", sets:3, reps:"8 на ногу", rest:"60 сек", tip:"Задняя нога на скамье или стуле — нагружает ягодицы сильнее обычного выпада"},
+          {name:"Отведение ноги с резинкой", sets:3, reps:"15 на ногу", rest:"45 сек", tip:"Медленно возвращай ногу — опускание так же важно, как подъём"},
+          {name:"Сумо-приседания с гантелью", sets:3, reps:"12", rest:"60 сек", tip:"Гантель держишь двумя руками перед собой, спина прямая"}
+        ]},
+        { week:3, focus:"Суперсеты для максимального жжения", exercises:[
+          {name:"Приседания + выпады суперсет", sets:3, reps:"12+10 на ногу", rest:"60 сек", tip:"Без отдыха между упражнениями внутри суперсета"},
+          {name:"Ягодичный мостик на одной ноге", sets:3, reps:"12 на ногу", rest:"45 сек", tip:"Свободная нога вытянута вверх — тело не заваливается"},
+          {name:"Болгарский выпад с гантелями", sets:3, reps:"10 на ногу", rest:"60 сек", tip:"Контролируемый темп вниз — 2 секунды"},
+          {name:"Приседание-пульс (3 пульса внизу)", sets:3, reps:"10", rest:"45 сек", tip:"3 маленьких движения в нижней точке перед подъёмом — жжение гарантировано"},
+          {name:"Зашагивания на платформу", sets:3, reps:"12 на ногу", rest:"60 сек", tip:"Толкайся пяткой стоящей на платформе ноги — так включаются ягодицы"}
+        ]},
+        { week:4, focus:"Максимальный объём, финальная неделя", exercises:[
+          {name:"Приседания с гантелями", sets:4, reps:"15", rest:"60 сек", tip:"4 подхода — увеличь вес если предыдущие недели были лёгкими"},
+          {name:"Ягодичный мостик с весом", sets:4, reps:"20", rest:"45 сек", tip:"Максимальное сокращение в верхней точке каждого повтора"},
+          {name:"Болгарский выпад с гантелями", sets:3, reps:"12 на ногу", rest:"60 сек", tip:"Полная амплитуда — заднее колено касается пола"},
+          {name:"Зашагивания на платформу", sets:3, reps:"15 на ногу", rest:"45 сек", tip:"Держи ритм и не помогай ногой которая на полу"},
+          {name:"Сумо-приседания пульс", sets:3, reps:"12", rest:"45 сек", tip:"3 пульса внизу + полный подъём = 1 повторение"}
+        ]}
+      ]
+    },
+    {
+      name: "День рук и спины", icon: "💪", color: "#0EA5E9",
+      warmup: [
+        "Круговые вращения плечами вперёд и назад — 30 сек",
+        "Растяжка грудных (руки за спину, раскрытие) — 30 сек",
+        "Тяга резинки или полотенца к животу — 15 раз",
+        "Вращения запястьями — 20 сек",
+        "Наклоны корпуса в стороны — 30 сек"
+      ],
+      cooldown: [
+        "Растяжка трицепса (рука за голову) — 30 сек на сторону",
+        "Растяжка бицепса (рука назад у стены) — 30 сек на сторону",
+        "Поза ребёнка с вытянутыми руками — 45 сек",
+        "Растяжка широчайших (рукой за угол) — 30 сек на сторону"
+      ],
+      weeks: [
+        { week:1, focus:"Освоение базовых движений для верха тела", exercises:[
+          {name:"Тяга гантелей в наклоне", sets:3, reps:"12", rest:"60 сек", tip:"Спина параллельна полу, локоть тянется вдоль тела назад — не в сторону"},
+          {name:"Сгибания рук с гантелями (бицепс)", sets:3, reps:"12", rest:"45 сек", tip:"Локти прижаты к корпусу и не двигаются — изолируй бицепс"},
+          {name:"Французский жим лёжа (трицепс)", sets:3, reps:"12", rest:"45 сек", tip:"Локти смотрят строго вверх, двигаются только предплечья"},
+          {name:"Разведение гантелей в наклоне (задние дельты)", sets:3, reps:"12", rest:"45 сек", tip:"Лёгкий вес — техника важнее нагрузки. Руки чуть согнуты"},
+          {name:"Подъём гантелей через стороны (плечи)", sets:3, reps:"12", rest:"45 сек", tip:"До параллели с полом, не выше. Мизинец чуть выше большого пальца"}
+        ]},
+        { week:2, focus:"Увеличение рабочего веса на 0.5–1 кг", exercises:[
+          {name:"Тяга гантелей в наклоне", sets:3, reps:"10", rest:"60 сек", tip:"Вес чуть больше — контролируй движение, не рывок"},
+          {name:"Молотковые сгибания (бицепс)", sets:3, reps:"12", rest:"45 сек", tip:"Хват нейтральный (ладони смотрят друг на друга), работают оба пучка бицепса"},
+          {name:"Отжимания от скамьи на трицепс", sets:3, reps:"10", rest:"45 сек", tip:"Локти идут назад, а не в стороны. Опускайся до прямого угла в локте"},
+          {name:"Тяга гантели одной рукой (широчайшие)", sets:3, reps:"10 на руку", rest:"45 сек", tip:"Колено и рука опорной стороны на скамье, спина прямая"},
+          {name:"Жим гантелей сидя (плечи)", sets:3, reps:"10", rest:"60 сек", tip:"Не запрокидывай голову назад, взгляд вперёд, спина прямая"}
+        ]},
+        { week:3, focus:"Суперсеты бицепс/трицепс для рельефа рук", exercises:[
+          {name:"Бицепс + трицепс суперсет", sets:3, reps:"12+12", rest:"60 сек", tip:"Сгибания с гантелями сразу после французского жима — без отдыха"},
+          {name:"Тяга в наклоне + разведение суперсет", sets:3, reps:"10+12", rest:"60 сек", tip:"Тяга для широчайших, затем разведение для задних дельт"},
+          {name:"Подъём через стороны", sets:3, reps:"15", rest:"40 сек", tip:"Лёгкий вес, больше повторений — прокачка средних дельт"},
+          {name:"Тяга гантели одной рукой", sets:3, reps:"12 на руку", rest:"45 сек", tip:"Лопатка идёт вниз в нижней точке и вверх в верхней — полная амплитуда"},
+          {name:"Отжимания (полные или с колен)", sets:3, reps:"8-12", rest:"60 сек", tip:"Полные — грудь почти касается пола. С колен — тоже эффективно"}
+        ]},
+        { week:4, focus:"Финальная неделя — максимальный объём", exercises:[
+          {name:"Тяга гантелей в наклоне", sets:4, reps:"12", rest:"60 сек", tip:"4 подхода с рабочим весом — спина прямая во всех подходах"},
+          {name:"Суперсет бицепс молотки + трицепс", sets:4, reps:"10+10", rest:"60 сек", tip:"К концу 4-го подхода руки должны гореть — это нормально"},
+          {name:"Жим гантелей сидя", sets:3, reps:"12", rest:"60 сек", tip:"Полная амплитуда — руки полностью выпрямляются вверху"},
+          {name:"Подъём через стороны + разведение суперсет", sets:3, reps:"12+12", rest:"50 сек", tip:"Средние и задние дельты вместе — плечи будут выглядеть объёмнее"},
+          {name:"Отжимания (полные) — на максимум", sets:3, reps:"макс", rest:"60 сек", tip:"Запиши сколько вышло — сравни с результатом недели 1"}
+        ]}
+      ]
+    }
+  ]
+};
+
+let currentDay = 0;
+let currentWeek = 0;
+let currentTab = "workout";
+let openExercise = -1;
+
+function toggleMarkers() {
+  const list = document.getElementById("markers-list");
+  const arrow = document.getElementById("markers-arrow");
+  const hidden = list.style.display === "none";
+  list.style.display = hidden ? "flex" : "none";
+  list.style.flexDirection = "column";
+  list.style.gap = "6px";
+  arrow.textContent = hidden ? "▲" : "▼";
+}
+
+function switchDay(i) {
+  currentDay = i;
+  currentWeek = 0;
+  currentTab = "workout";
+  openExercise = -1;
+  document.querySelectorAll(".day-tab").forEach((btn, idx) => {
+    btn.classList.toggle("active", idx === i);
+  });
+  render();
+}
+
+function switchWeek(i) {
+  currentWeek = i;
+  currentTab = "workout";
+  openExercise = -1;
+  render();
+}
+
+function switchTab(t) {
+  currentTab = t;
+  openExercise = -1;
+  render();
+}
+
+function toggleExercise(i) {
+  openExercise = openExercise === i ? -1 : i;
+  render();
+}
+
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+
+function render() {
+  const day = PLAN.days[currentDay];
+  const wk = day.weeks[currentWeek];
+  const color = day.color;
+  const rgb = hexToRgb(color);
+
+  let html = "";
+
+  // Day header
+  html += `<div class="day-header">
+    <span class="day-icon">${day.icon}</span>
+    <div>
+      <div class="day-title">${day.name}</div>
+      <div class="day-hint" style="color:${color}">ТАП НА УПРАЖНЕНИЕ — СОВЕТ ПО ТЕХНИКЕ</div>
+    </div>
+  </div>`;
+
+  // Week badges
+  html += `<div class="week-badges">`;
+  day.weeks.forEach((w, i) => {
+    const active = i === currentWeek;
+    html += `<button class="week-badge ${active ? "active" : ""}"
+      style="${active ? `--color:${color};--color-bg:${color}22;border-color:${color};color:${color}` : ""}"
+      onclick="switchWeek(${i})">Нед ${w.week}</button>`;
+  });
+  html += `</div>`;
+
+  // Focus
+  html += `<div class="focus-box" style="background:${color}11;border:1px solid ${color}33;color:${color}">
+    🎯 ${wk.focus}
+  </div>`;
+
+  // Sub tabs
+  const tabs = [["workout","💪 Тренировка"],["warmup","🔆 Разминка"],["cooldown","🧘 Заминка"]];
+  html += `<div class="sub-tabs">`;
+  tabs.forEach(([t, label]) => {
+    const active = t === currentTab;
+    html += `<button class="sub-tab ${active ? "active" : ""}"
+      style="${active ? `background:${color};color:#fff` : ""}"
+      onclick="switchTab('${t}')">${label}</button>`;
+  });
+  html += `</div>`;
+
+  // Content
+  if (currentTab === "workout") {
+    wk.exercises.forEach((ex, i) => {
+      const open = openExercise === i;
+      html += `<div class="exercise-card ${open ? "open" : ""}"
+        style="border-left:3px solid ${color};${open ? `--color-border:${color}55` : ""}"
+        onclick="toggleExercise(${i})">
+        <div class="exercise-header">
+          <div class="exercise-left">
+            <div class="exercise-num" style="background:${color}22;color:${color}">${i+1}</div>
+            <div class="exercise-name">${ex.name}</div>
+          </div>
+          <div class="exercise-arrow">${open ? "▲" : "▼"}</div>
+        </div>
+        <div class="exercise-stats">
+          <div class="stat-pill"><span style="color:${color};font-weight:700">${ex.sets}</span> подх.</div>
+          <div class="stat-pill"><span style="color:${color};font-weight:700">${ex.reps}</span> повт.</div>
+          <div class="stat-pill"><span style="color:${color};font-weight:700">${ex.rest}</span> отдых</div>
+        </div>
+        <div class="exercise-tip" style="background:${color}11;border-left:2px solid ${color}">
+          💡 ${ex.tip}
+        </div>
+      </div>`;
+    });
+  } else {
+    const items = currentTab === "warmup" ? day.warmup : day.cooldown;
+    const emoji = currentTab === "warmup" ? "🔸" : "🌿";
+    items.forEach(item => {
+      html += `<div class="list-item" style="border-left:3px solid ${color}">${emoji} ${item}</div>`;
+    });
+  }
+
+  document.getElementById("content").innerHTML = html;
+}
+
+render();
+</script>
+
+</body>
+</html>
